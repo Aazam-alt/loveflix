@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LoveFlix - Love of Two Birds</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#141414;
+color:white;
+overflow-x:hidden;
+}
+
+/* BACK BUTTON */
+
+.back-btn{
+position:fixed;
+top:22px;
+left:24px;
+z-index:999;
+width:42px;
+height:42px;
+border-radius:50%;
+background:rgba(0,0,0,0.65);
+color:white;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:26px;
+text-decoration:none;
+transition:0.3s;
+}
+
+.back-btn:hover{
+background:rgba(255,255,255,0.15);
+transform:scale(1.08);
+}
+
+/* HERO DETAILS */
+
+.movie-hero{
+min-height:88vh;
+background:
+linear-gradient(to top, #141414 6%, rgba(20,20,20,0.35), rgba(0,0,0,0.25)),
+url("assets/images/image2.jpeg");
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:flex-end;
+padding:80px 5% 70px;
+position:relative;
+}
+
+.movie-content{
+max-width:760px;
+animation:fadeUp 0.9s ease;
+}
+
+.loveflix-tag{
+color:#e50914;
+font-size:30px;
+font-weight:900;
+letter-spacing:2px;
+margin-bottom:10px;
+}
+
+.movie-title{
+font-size:64px;
+font-weight:900;
+line-height:1;
+margin-bottom:18px;
+text-shadow:0 0 20px black;
+}
+
+.progress-wrap{
+width:360px;
+height:4px;
+background:#555;
+border-radius:10px;
+margin-bottom:10px;
+overflow:hidden;
+}
+
+.progress-bar{
+height:100%;
+width:36%;
+background:#e50914;
+}
+
+.watch-time{
+font-size:15px;
+color:#d1d1d1;
+margin-bottom:22px;
+font-weight:bold;
+}
+
+.action-row{
+display:flex;
+gap:12px;
+align-items:center;
+margin-bottom:25px;
+flex-wrap:wrap;
+}
+
+.main-play{
+border:none;
+outline:none;
+background:white;
+color:black;
+padding:13px 34px;
+border-radius:5px;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+transition:0.25s;
+}
+
+.main-play:hover{
+opacity:0.85;
+transform:scale(1.04);
+}
+
+.circle-btn{
+width:46px;
+height:46px;
+border-radius:50%;
+border:1.5px solid #aaa;
+background:rgba(42,42,42,0.75);
+color:white;
+font-size:24px;
+cursor:pointer;
+transition:0.25s;
+}
+
+.circle-btn:hover{
+border-color:white;
+background:rgba(255,255,255,0.18);
+transform:scale(1.08);
+}
+
+.meta{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+align-items:center;
+color:#cfcfcf;
+font-size:16px;
+margin-bottom:18px;
+}
+
+.match{
+color:#46d369;
+font-weight:bold;
+}
+
+.badge{
+border:1px solid #aaa;
+padding:2px 6px;
+font-size:13px;
+color:#eee;
+}
+
+.description{
+font-size:18px;
+line-height:1.6;
+color:#f1f1f1;
+max-width:690px;
+text-shadow:0 0 12px black;
+}
+
+/* DETAILS AREA */
+
+.details-area{
+padding:35px 5% 80px;
+background:#141414;
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:45px;
+}
+
+.left-detail h2{
+font-size:28px;
+margin-bottom:16px;
+}
+
+.episode-card{
+background:#1f1f1f;
+border-radius:8px;
+padding:18px;
+display:flex;
+gap:18px;
+align-items:center;
+border-top:1px solid #333;
+border-bottom:1px solid #333;
+transition:0.3s;
+cursor:pointer;
+}
+
+.episode-card:hover{
+background:#2a2a2a;
+}
+
+.episode-thumb{
+width:185px;
+height:105px;
+border-radius:5px;
+object-fit:cover;
+}
+
+.episode-info h3{
+font-size:19px;
+margin-bottom:8px;
+}
+
+.episode-info p{
+font-size:14px;
+line-height:1.45;
+color:#cfcfcf;
+}
+
+.side-detail{
+font-size:14px;
+line-height:1.55;
+color:#aaa;
+}
+
+.side-detail p{
+margin-bottom:15px;
+}
+
+.side-detail span{
+color:white;
+font-weight:bold;
+}
+
+.section-title{
+font-size:24px;
+margin:35px 0 18px;
+}
+
+.more-row{
+display:flex;
+gap:14px;
+overflow-x:auto;
+scrollbar-width:none;
+padding-bottom:10px;
+}
+
+.more-row::-webkit-scrollbar{
+display:none;
+}
+
+.more-card{
+min-width:245px;
+height:135px;
+border-radius:6px;
+overflow:hidden;
+position:relative;
+cursor:pointer;
+transition:0.3s;
+}
+
+.more-card:hover{
+transform:scale(1.06);
+}
+
+.more-card img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.more-card p{
+position:absolute;
+bottom:8px;
+left:10px;
+font-weight:bold;
+font-size:15px;
+text-shadow:0 0 10px black;
+}
+
+/* VIDEO PLAYER POPUP */
+
+.video-popup{
+position:fixed;
+inset:0;
+background:#000;
+z-index:99999;
+display:none;
+align-items:center;
+justify-content:center;
+}
+
+.video-popup video{
+width:100%;
+height:100%;
+object-fit:contain;
+background:black;
+}
+
+.close-video{
+position:absolute;
+top:22px;
+right:28px;
+z-index:100000;
+background:rgba(0,0,0,0.65);
+border:none;
+color:white;
+font-size:44px;
+width:55px;
+height:55px;
+border-radius:50%;
+cursor:pointer;
+line-height:50px;
+transition:0.3s;
+}
+
+.close-video:hover{
+background:rgba(255,255,255,0.18);
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp{
+0%{
+opacity:0;
+transform:translateY(35px);
+}
+100%{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.back-btn{
+top:16px;
+left:16px;
+width:38px;
+height:38px;
+font-size:22px;
+}
+
+.movie-hero{
+min-height:82vh;
+padding:70px 20px 50px;
+background-position:center;
+}
+
+.loveflix-tag{
+font-size:23px;
+}
+
+.movie-title{
+font-size:39px;
+}
+
+.progress-wrap{
+width:250px;
+}
+
+.description{
+font-size:15px;
+line-height:1.5;
+}
+
+.meta{
+font-size:14px;
+}
+
+.main-play{
+font-size:16px;
+padding:12px 28px;
+}
+
+.circle-btn{
+width:42px;
+height:42px;
+font-size:21px;
+}
+
+.details-area{
+grid-template-columns:1fr;
+gap:25px;
+padding:28px 20px 65px;
+}
+
+.episode-card{
+align-items:flex-start;
+gap:12px;
+padding:13px;
+}
+
+.episode-thumb{
+width:120px;
+height:76px;
+}
+
+.episode-info h3{
+font-size:16px;
+}
+
+.episode-info p{
+font-size:12px;
+}
+
+.more-card{
+min-width:190px;
+height:110px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<a href="index.html" class="back-btn">‹</a>
+
+<!-- HERO -->
+
+<section class="movie-hero">
+
+<div class="movie-content">
+
+<div class="loveflix-tag">NETFLIX ORIGINAL</div>
+
+<h1 class="movie-title">
+Love of Two Birds
+</h1>
+
+<div class="progress-wrap">
+<div class="progress-bar"></div>
+</div>
+
+<div class="watch-time">
+6 of 57m watched
+</div>
+
+<div class="action-row">
+
+<button class="main-play" onclick="openVideo()">
+▶ Resume
+</button>
+
+<button class="circle-btn">＋</button>
+
+<button class="circle-btn">♡</button>
+
+<button class="circle-btn">↗</button>
+
+</div>
+
+<div class="meta">
+<span class="match">98% Match</span>
+<span>2025</span>
+<span class="badge">HD</span>
+<span class="badge">U/A 13+</span>
+<span>1 Season</span>
+<span>Romance • Emotional • Personal</span>
+</div>
+
+<p class="description">
+A cinematic journey of Aazam and Shabana. Every fight, every fix,
+every silence, every smile, and every memory became one beautiful story.
+</p>
+
+</div>
+
+</section>
+
+<!-- DETAILS -->
+
+<section class="details-area">
+
+<div class="left-detail">
+
+<h2>Episodes</h2>
+
+<div class="episode-card" onclick="openVideo()">
+
+<img class="episode-thumb" src="assets/images/image2.jpeg">
+
+<div class="episode-info">
+<h3>1. We Fight. We Fix. We Stay.</h3>
+<p>
+Two hearts, one bond, and many emotions. This episode begins the story
+of how every moment made the relationship stronger.
+</p>
+</div>
+
+</div>
+
+<h2 class="section-title">More Like This</h2>
+
+<div class="more-row">
+
+<div class="more-card">
+<img src="assets/images/image8.jpeg">
+<p>Late Night Talks</p>
+</div>
+
+<div class="more-card">
+<img src="assets/images/image9.jpeg">
+<p>Forever Us</p>
+</div>
+
+<div class="more-card">
+<img src="assets/images/image10.jpeg">
+<p>We Stay</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="side-detail">
+
+<p><span>Cast:</span> Aazam, Shabana</p>
+
+<p><span>Genres:</span> Romantic, Emotional, Cinematic, Real Love</p>
+
+<p><span>This story is:</span> Heartfelt, Personal, Soft, Beautiful</p>
+
+<p><span>Audio:</span> Original, Romantic</p>
+
+<p><span>Subtitles:</span> English</p>
+
+<p><span>Maturity rating:</span> U/A 13+ — love, emotions, healing</p>
+
+</div>
+
+</section>
+
+<!-- VIDEO POPUP -->
+
+<div class="video-popup" id="videoPopup">
+
+<button class="close-video" onclick="closeVideo()">×</button>
+
+<video id="storyVideo" controls>
+<source src="assets/videos/story.mp4" type="video/mp4">
+Your browser does not support video.
+</video>
+
+</div>
+
+<script>
+
+function openVideo(){
+
+const popup = document.getElementById("videoPopup");
+const video = document.getElementById("storyVideo");
+
+popup.style.display = "flex";
+
+video.currentTime = 0;
+video.play();
+
+}
+
+function closeVideo(){
+
+const popup = document.getElementById("videoPopup");
+const video = document.getElementById("storyVideo");
+
+popup.style.display = "none";
+
+video.pause();
+
+}
+
+</script>
+
+</body>
+</html>
